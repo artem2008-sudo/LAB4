@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МОТОРИТМ — Мотосервис полного цикла в Москве</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-orange: #f26522;
+            --brand-orange-hover: #d9541a;
+            --bg-dark: #0d0d0d;
+            --text-muted-custom: #b0b0b0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+        .site-header {
+            background-color: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-mark {
+            width: 14px;
+            height: 32px;
+            background-color: var(--brand-orange);
+            border-radius: 2px;
+        }
+
+        .nav-link-custom {
+            color: #fff !important;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            transition: color 0.2s;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--brand-orange) !important;
+        }
+
+        .header-phone {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: block;
+            text-align: right;
+        }
+
+        .header-phone:hover {
+            color: var(--brand-orange);
+        }
+
+        .header-status {
+            font-size: 0.8rem;
+            color: #7ed957;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #7ed957;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .hero {
+            position: relative;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%),
+                url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            padding: 80px 0 60px;
+        }
+
+        .hero-subtitle {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 28px;
+        }
+
+        .hero-subtitle::before {
+            content: '';
+            width: 40px;
+            height: 3px;
+            background-color: var(--brand-orange);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 32px;
+            max-width: 780px;
+        }
+
+        .hero-title span {
+            color: var(--brand-orange);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-muted-custom);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn-brand {
+            background-color: var(--brand-orange);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 4px;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-brand:hover {
+            background-color: var(--brand-orange-hover);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(242, 101, 34, 0.35);
+        }
+
+        .btn-outline-brand {
+            background-color: transparent;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 16px 32px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+            transition: all 0.25s;
+        }
+
+        .btn-outline-brand:hover {
+            border-color: #fff;
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .stats {
+            padding: 60px 0 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted-custom);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 991.98px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .header-phone-wrapper {
+                margin-top: 12px;
+                text-align: left;
+            }
+
+            .header-status {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .btn-brand,
+            .btn-outline-brand {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 12px;
+            }
+
+            .stat-value {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <a href="#" class="logo">
+                        <span class="logo-mark"></span>
+                        МОТОРИТМ
+                    </a>
+                </div>
+                <div class="col d-none d-lg-block">
+                    <nav class="d-flex justify-content-center">
+                        <a href="#" class="nav-link-custom">Услуги</a>
+                        <a href="#" class="nav-link-custom">Цены</a>
+                        <a href="#" class="nav-link-custom">О сервисе</a>
+                        <a href="#" class="nav-link-custom">Отзывы</a>
+                        <a href="#" class="nav-link-custom">Контакты</a>
+                    </nav>
+                </div>
+                <div class="col-auto">
+                    <div class="header-phone-wrapper">
+                        <a href="tel:+74951284409" class="header-phone">+7 (495) 128-44-09</a>
+                        <div class="header-status">
+                            <span class="status-dot"></span>
+                            Открыто до 21:00
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-lg-none mt-3">
+                    <nav class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="#" class="nav-link-custom">Услуги</a>
+                        <a href="#" class="nav-link-custom">Цены</a>
+                        <a href="#" class="nav-link-custom">О сервисе</a>
+                        <a href="#" class="nav-link-custom">Отзывы</a>
+                        <a href="#" class="nav-link-custom">Контакты</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="hero-subtitle">
+                        Мотосервис полного цикла · Москва
+                    </div>
+
+                    <h1 class="hero-title">
+                        Техника должна<br>
+                        звучать <span>чисто.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Диагностика, обслуживание и сложный ремонт мотоциклов.
+                        Честно фиксируем смету и отвечаем за результат.
+                        К нам обращаются более 1.000.000 клиентов за год.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#" class="btn btn-brand">
+                            Записаться в сервис
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-brand">
+                            Рассчитать стоимость
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-value">12 лет</div>
+                            <div class="stat-label">В ремонте</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-value">4,9</div>
+                            <div class="stat-label">Рейтинг Яндекс</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-value">6 мес.</div>
+                            <div class="stat-label">Гарантия</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-value">24 ч</div>
+                            <div class="stat-label">Быстрая диагностика</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
